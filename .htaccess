@@ -1,0 +1,44 @@
+# Security configurations untuk aplikasi web verifikasi PDF
+
+# Cegah direct access ke file JSON (hanya bisa diakses via PHP)
+<Files "data_sekolah.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Cegah direct access ke file PHP (download.php hanya bisa diakses via POST)
+# Note: download_file.php bisa diakses dengan token yang valid
+
+# Cegah listing direktori
+Options -Indexes
+
+# Cegah akses ke file konfigurasi dan file sensitif lainnya
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|bak|backup)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Cegah direct access ke folder pdf_files tanpa verifikasi
+# PDF hanya bisa diunduh melalui download_file.php dengan token yang valid
+<Directory "pdf_files">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Aktifkan HTTPS redirect (uncomment jika menggunakan HTTPS)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Prevent clickjacking
+Header always set X-Frame-Options "SAMEORIGIN"
+
+# Prevent MIME type sniffing
+Header always set X-Content-Type-Options "nosniff"
+
+# Enable XSS protection
+Header always set X-XSS-Protection "1; mode=block"
+
+# Content Security Policy (CSP) - sesuaikan sesuai kebutuhan
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';"
+

@@ -1,0 +1,6 @@
+# Cegah direct access ke file PDF di folder ini
+# File PDF hanya bisa diunduh melalui download_file.php dengan token yang valid
+
+Order allow,deny
+Deny from all
+
